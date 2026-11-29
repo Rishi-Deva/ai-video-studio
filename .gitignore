@@ -1,0 +1,13 @@
+# Сайт публичный: в репозиторий попадает только то, что нужно для показа.
+.env*
+*.key
+*.pem
+*.p12
+*.log
+*.tmp.mp4
+.DS_Store
+Thumbs.db
+__pycache__/
+node_modules/
+.vscode/
+.idea/
