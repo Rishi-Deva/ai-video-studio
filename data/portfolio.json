@@ -1,7 +1,21 @@
 {
   "lang": "ru",
-  "categories": { "advertising": "Реклама", "editing": "Монтаж" },
+  "categories": { "advertising": "Реклама", "editing": "Монтаж", "vfx": "3D VFX / CGI / LED-реклама" },
   "items": [
+    {
+      "id": "energy-concept",
+      "title": "ENERGY — Premium 3D Commercial",
+      "category": "vfx",
+      "type": "demo",
+      "description": "Самостоятельный демонстрационный концепт студии, не коммерческий заказ: реклама премиального напитка для LED-экрана. Публичная версия — тизер на оригинальной графике студии: 3D-рендер продукта, процедурная анимация жидкости и собственный саунд-дизайн.",
+      "operations": ["Генеративное видеопроизводство", "Анаморфные VFX", "Анимация продукта", "VFX-композитинг", "3D-рендер", "Cinematic Sound Design"],
+      "duration": "5 с",
+      "format": "16:9",
+      "aspect": "16:9",
+      "cover": "assets/covers/energy-concept.jpg",
+      "video": "assets/video/energy-concept.mp4",
+      "external_url": ""
+    },
     {
       "id": "construction-ad",
       "title": "Строительство и ремонт",
