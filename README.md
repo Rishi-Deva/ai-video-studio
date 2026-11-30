@@ -53,4 +53,7 @@ GitHub Pages обновится через 1–2 минуты.
 Публиковать только работы с подтверждёнными правами на показ (видео, музыка, голос, изображения).
 
 ## Источники материалов: ENERGY — Premium 3D Commercial (energy-concept)
-Публичный тизер собран только из оригинальных материалов студии: 3D-рендер (Blender, процедурная бутылка и сцена), процедурная анимация жидкости, собственный процедурный саунд-дизайн, шрифт Montserrat (SIL OFL). Сторонних изображений, клиентских материалов и генеративных видео (Kling) в публичной версии нет.
+Самостоятельный демо-концепт студии (не заказ). Состав ролика (10 с, 880×640):
+- Сцена 2 и бутылка в сценах 1 и 4 — генеративное видео Kling AI 4.0 (ключевые кадры — ChatGPT); видимая маркировка «KlingAI 4.0» сохранена, файл помечен как содержащий AI-контент.
+- Сцены 3–4 (фон): «Fitness equipment in a modern gym with various machines and workout space during the morning hours» и «An attractive muscular athlete», автор Shixart1985, лицензия CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), источник Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Fitness_equipment_in_a_modern_gym_with_various_machines_and_workout_space_during_the_morning_hours.jpg, https://commons.wikimedia.org/wiki/File:An_attractive_muscular_athlete.jpg). Изменения: кадрирование, тёплая монохромная цветокоррекция, размытие марок оборудования, анимация наезда.
+- Процедурная анимация жидкости, анаморфная рамка, композитинг, типографика (Montserrat, SIL OFL), музыка и звук — оригинальные, AI Video Studio.
