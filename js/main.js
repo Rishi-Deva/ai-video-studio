@@ -111,6 +111,7 @@
     var body = el('div', 'card__body');
     var tags = el('div', 'card__tags');
     var t = TYPE[item.type] || TYPE.demo;
+    if (item.new) tags.appendChild(el('span', 'tag tag--new', 'Новое'));
     tags.appendChild(el('span', 'tag ' + t[1], t[0]));
     tags.appendChild(el('span', 'tag', cats[item.category] || item.category));
     if (item.format) tags.appendChild(el('span', 'tag', item.format));
@@ -122,20 +123,32 @@
     return c;
   }
   function caseBlock(item) {
-    var d = el('article', 'case reveal');
-    d.appendChild(el('p', 'eyebrow', (TYPE[item.type] || TYPE.demo)[0] + ' · ' + item.duration));
-    d.appendChild(el('h3', null, item.title));
+    var cs = item.case, wide = !!(cs.cover && item.cover);
+    var d = el('article', 'case reveal' + (wide ? ' case--wide' : ''));
+    var txt = d;
+    if (wide) { // расширенный кейс: обложка-кнопка + текст
+      var m = el('button', 'case__cover'); m.type = 'button'; m.setAttribute('aria-label', 'Смотреть: ' + item.title);
+      var im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.width = 540; im.height = 960;
+      im.src = safeUrl(item.cover); m.appendChild(im); m.appendChild(el('span', 'play'));
+      m.addEventListener('click', function () { openPlayer(item); });
+      d.appendChild(m); txt = el('div', 'case__body'); d.appendChild(txt);
+    }
+    txt.appendChild(el('p', 'eyebrow', (TYPE[item.type] || TYPE.demo)[0] + ' · ' + item.duration));
+    txt.appendChild(el('h3', null, item.title));
     var dl = el('dl');
-    [['Задача', item.case.task], ['Решение', item.case.solution], ['Результат', item.case.result]].forEach(function (r) {
+    [['Задача', cs.task], ['Концепция', cs.concept], ['Решение', cs.solution], ['Результат', cs.result],
+     ['Технологии', cs.tech], ['Технические характеристики', cs.specs]].forEach(function (r) {
       if (!r[1]) return; dl.appendChild(el('dt', null, r[0])); dl.appendChild(el('dd', null, r[1]));
     });
-    d.appendChild(dl);
+    txt.appendChild(dl);
+    if (cs.note) txt.appendChild(el('p', 'small muted', cs.note));
     var btn = el('button', 'btn btn--ghost btn--sm', 'Смотреть ролик'); btn.type = 'button';
     btn.addEventListener('click', function () { openPlayer(item); });
-    d.appendChild(btn);
+    txt.appendChild(btn);
     return d;
   }
 
+  var filters = [].slice.call(document.querySelectorAll('.filter'));
   var url = document.body.getAttribute('data-portfolio') || 'data/portfolio.json';
   var box = document.getElementById('cards');
   fetch(url, { credentials: 'same-origin' }).then(function (r) {
@@ -148,9 +161,17 @@
     items.filter(function (i) { return i.case; }).forEach(function (i) { var n = caseBlock(i); cl.appendChild(n); nodes.push(n); });
     if (!cl.children.length) document.getElementById('cases').hidden = true;
     var reel = document.getElementById('heroReel');
-    items.filter(function (i) { return i.hero && i.cover; }).slice(0, 3).forEach(function (i) {
+    var heroes = items.filter(function (i) { return i.hero && i.cover; }).slice(0, 3);
+    var main = heroes.filter(function (i) { return i.hero_main; })[0]; // главная работа — в центре
+    if (main && heroes.length === 3) { heroes.splice(heroes.indexOf(main), 1); heroes.splice(1, 0, main); }
+    heroes.forEach(function (i) {
       var ph = el('div', 'ph'), im = el('img'); im.src = safeUrl(i.cover); im.alt = ''; im.decoding = 'async';
       ph.appendChild(im); reel.appendChild(ph);
+    });
+    filters.forEach(function (f) { // счётчики работ в фильтрах
+      var k = f.dataset.filter, n = k === 'all' ? items.length : items.filter(function (i) { return i.category === k; }).length;
+      var c = f.querySelector('.filter__n') || f.appendChild(el('span', 'filter__n'));
+      c.textContent = String(n); c.setAttribute('aria-label', n + ' работ');
     });
     observe(nodes);
   }).catch(function () {
@@ -158,7 +179,6 @@
   });
 
   /* фильтр */
-  var filters = [].slice.call(document.querySelectorAll('.filter'));
   filters.forEach(function (f) {
     f.addEventListener('click', function () {
       var k = f.dataset.filter;

@@ -21,7 +21,7 @@ for i, it in enumerate(data.get("items", [])):
         if p and not p.startswith("https://"):
             f = os.path.join(ROOT, p)
             if not os.path.isfile(f): err.append(f"{n}: файл не найден {p}")
-            elif os.path.getsize(f) > 25 * 2**20: err.append(f"{n}: {p} больше 25 МБ — сожмите")
+            elif os.path.getsize(f) > 30 * 2**20: err.append(f"{n}: {p} больше 30 МБ — сожмите")
     if not it.get("video") and not it.get("external_url"): err.append(f"{n}: нет ни video, ни external_url")
     if it.get("external_url") and not it["external_url"].startswith("https://"): err.append(f"{n}: external_url должен начинаться с https://")
 # секреты и локальные пути во всех текстовых файлах

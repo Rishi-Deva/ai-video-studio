@@ -190,3 +190,12 @@ ul,ol{margin:0;padding:0;list-style:none}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .reveal{opacity:1;transform:none}
 }
+/* ENCHANTED BEAUTY: расширенный кейс, метка «Новое», счётчики фильтров */
+.tag--new{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+.filter__n{display:inline-block;margin-left:6px;font-size:.75em;opacity:.7;font-variant-numeric:tabular-nums}
+.case--wide{display:grid;gap:20px}
+.case__cover{position:relative;display:block;padding:0;border:1px solid var(--line);border-radius:calc(var(--r) - 6px);overflow:hidden;background:#000;cursor:pointer;max-width:320px;width:100%;aspect-ratio:9/16;justify-self:center}
+.case__cover img{width:100%;height:100%;object-fit:cover;display:block}
+.case__body{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (min-width:900px){.case--wide{grid-column:1/-1;grid-template-columns:minmax(220px,300px) 1fr;align-items:start;gap:32px}}
+@media (max-width:640px){.filters{flex-wrap:wrap;border-radius:22px;max-width:100%}.filter{padding:0 14px;flex:1 1 auto}}

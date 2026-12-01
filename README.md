@@ -58,6 +58,14 @@ GitHub Pages обновится через 1–2 минуты.
 - Сцены 3–4 (фон): «Fitness equipment in a modern gym with various machines and workout space during the morning hours» и «An attractive muscular athlete», автор Shixart1985, лицензия CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), источник Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Fitness_equipment_in_a_modern_gym_with_various_machines_and_workout_space_during_the_morning_hours.jpg, https://commons.wikimedia.org/wiki/File:An_attractive_muscular_athlete.jpg). Изменения: кадрирование, тёплая монохромная цветокоррекция, размытие марок оборудования, анимация наезда.
 - Процедурная анимация жидкости, анаморфная рамка, композитинг, типографика (Montserrat, SIL OFL), музыка и звук — оригинальные, AI Video Studio.
 
+## Источники материалов: ENCHANTED BEAUTY (enchanted-beauty)
+Самостоятельный демо-проект студии (не заказ), бренд и продукт вымышлены. Ролик 25 с, 1080×1920, 30 FPS:
+- 7 ключевых кадров — AI-генерация изображений ChatGPT (OpenAI Terms of Use: права на Output принадлежат пользователю; AI-контент не выдаётся за созданный человеком).
+- Сцена героини — генеративное видео LTX-2.3 (Lightricks, LTX-2 Community License; Hugging Face Space Lightricks/LTX-2-3) по ключевому кадру.
+- Композитинг, параллакс, переходы, свет, частицы, цветокоррекция, типографика (Cormorant Garamond, SIL OFL), музыка и звук — оригинальные, AI Video Studio.
+- Файл помечен как содержащий AI-контент (метаданные comment), на сайте — пометка «Демо-проект. Содержит AI-генерированные изображения и видео».
+- Web-версия ролика ≈26 МБ публикуется без пересжатия (лимит проверки `tools/check_portfolio.py` — 30 МБ).
+
 ## Регламент публикации новой работы (обязателен)
 Публикация считается завершённой только после выполнения всех применимых пунктов:
 1. Видео добавлено в портфолио (`assets/video/`, web-версия с faststart).
