@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   document.documentElement.classList.remove('no-js');
-  var TYPE = { demo: ['Демо', 'tag--demo'], own: ['Авторский', 'tag--own'], client: ['Коммерческий заказ', 'tag--client'] };
+  var TYPE = { demo: ['Демо', 'tag--demo'], own: ['Авторский', 'tag--own'], client: ['Коммерческий заказ', 'tag--client'], test: ['Тестовое задание', 'tag--test'] };
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function el(tag, cls, text) {
@@ -117,14 +117,20 @@
     if (item.format) tags.appendChild(el('span', 'tag', item.format));
     body.appendChild(tags);
     body.appendChild(el('h3', null, item.title));
+    if (item.subtitle) body.appendChild(el('p', 'card__sub', item.subtitle));
     body.appendChild(el('p', 'card__desc', item.description));
     if (item.operations && item.operations.length) body.appendChild(el('p', 'card__ops', item.operations.join(' · ')));
+    if (item.case) {
+      var more = el('a', 'card__case', 'Подробный кейс →'); more.href = '#case-' + item.id;
+      body.appendChild(more);
+    }
     c.appendChild(body);
     return c;
   }
   function caseBlock(item) {
     var cs = item.case, wide = !!(cs.cover && item.cover);
     var d = el('article', 'case reveal' + (wide ? ' case--wide' : ''));
+    d.id = 'case-' + item.id;
     var txt = d;
     if (wide) { // расширенный кейс: обложка-кнопка + текст
       var m = el('button', 'case__cover'); m.type = 'button'; m.setAttribute('aria-label', 'Смотреть: ' + item.title);
@@ -134,14 +140,24 @@
       d.appendChild(m); txt = el('div', 'case__body'); d.appendChild(txt);
     }
     txt.appendChild(el('p', 'eyebrow', (TYPE[item.type] || TYPE.demo)[0] + ' · ' + item.duration));
-    txt.appendChild(el('h3', null, item.title));
+    txt.appendChild(el('h3', null, cs.title || item.title));
+    if (item.subtitle) txt.appendChild(el('p', 'card__sub', item.subtitle));
     var dl = el('dl');
-    [['Задача', cs.task], ['Концепция', cs.concept], ['Решение', cs.solution], ['Результат', cs.result],
+    [['Тип проекта', cs.kind], ['Задача', cs.task], ['Концепция', cs.concept], ['Решение', cs.solution], ['Результат', cs.result],
      ['Технологии', cs.tech], ['Технические характеристики', cs.specs]].forEach(function (r) {
       if (!r[1]) return; dl.appendChild(el('dt', null, r[0])); dl.appendChild(el('dd', null, r[1]));
     });
     txt.appendChild(dl);
     if (cs.note) txt.appendChild(el('p', 'small muted', cs.note));
+    if (cs.credits) {
+      var cr = el('div', 'case__credits small muted');
+      if (cs.credits_title) cr.appendChild(el('p', null, cs.credits_title));
+      cs.credits.forEach(function (x) {
+        var a = el('a', null, x.text); a.href = safeUrl(x.url); a.target = '_blank'; a.rel = 'noopener noreferrer';
+        cr.appendChild(a);
+      });
+      txt.appendChild(cr);
+    }
     var btn = el('button', 'btn btn--ghost btn--sm', 'Смотреть ролик'); btn.type = 'button';
     btn.addEventListener('click', function () { openPlayer(item); });
     txt.appendChild(btn);
@@ -174,6 +190,13 @@
       c.textContent = String(n); c.setAttribute('aria-label', n + ' работ');
     });
     observe(nodes);
+    // прямая ссылка на кейс (#case-id): блок появляется после загрузки данных, прокручиваем к нему сами
+    var target = location.hash.indexOf('#case-') === 0 && document.getElementById(location.hash.slice(1));
+    if (target) {
+      target.classList.add('is-in');
+      var go = function () { target.scrollIntoView({ behavior: 'auto', block: 'start' }); };
+      go(); if (document.readyState !== 'complete') window.addEventListener('load', go, { once: true });
+    }
   }).catch(function () {
     box.appendChild(el('p', 'muted', 'Не удалось загрузить портфолио. Обновите страницу или напишите в Telegram.'));
   });

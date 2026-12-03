@@ -14,7 +14,7 @@ for i, it in enumerate(data.get("items", [])):
     if n in ids: err.append(f"{n}: повтор id")
     ids.add(n)
     if it.get("category") not in cats: err.append(f"{n}: неизвестная категория {it.get('category')}")
-    if it.get("type") not in ("demo", "own", "client"): err.append(f"{n}: type должен быть demo/own/client")
+    if it.get("type") not in ("demo", "own", "client", "test"): err.append(f"{n}: type должен быть demo/own/client/test")
     if it.get("aspect") not in ("9:16", "16:9"): err.append(f"{n}: aspect должен быть 9:16 или 16:9")
     for k in ("cover", "video"):
         p = it.get(k)
