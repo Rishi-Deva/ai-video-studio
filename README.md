@@ -70,7 +70,7 @@ GitHub Pages обновится через 1–2 минуты.
 Тестовое задание для потенциального заказчика (не оплаченный заказ), опубликовано с разрешения, полученного владельцем студии.
 - Музыка: Kevin MacLeod (incompetech.com) — «Dream Catcher» (ISRC USUAN1800019), «Sincerely» (ISRC USUAN1900016), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Изменения: фрагменты, громкость, фильтрация, сведение с речью и эффектами.
 - Шрифты Inter, Playfair Display, DejaVu Sans; звуковые эффекты — студийные.
-- Web-версия: 1080×1920, 24 FPS, H.264 + AAC, faststart.
+- Web-версии (H.264 + AAC, 24 FPS, faststart): `video` — 720×1280, ≈10 МБ (по умолчанию); `video_hd` — 1080×1920 (по кнопке в плеере).
 - Прямая ссылка на кейс: https://rishi-deva.github.io/ai-video-studio/#case-business-vlog-4m
 
 ## Регламент публикации новой работы (обязателен)

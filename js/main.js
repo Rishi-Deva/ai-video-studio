@@ -75,6 +75,22 @@
       s.addEventListener('error', function () { fallback(item, 'Не удалось загрузить видео.'); });
       v.appendChild(s);
       stage.appendChild(v);
+      var hd = safeUrl(item.video_hd);
+      if (hd) { // переключатель качества: в плеере всегда только один источник
+        var q = el('button', 'btn btn--ghost btn--sm player__q', 'Смотреть в 1080p HD'), isHd = false; q.type = 'button';
+        q.addEventListener('click', function () {
+          var at = v.currentTime, playing = !v.paused;
+          isHd = !isHd;
+          q.textContent = isHd ? 'Вернуться к 720p (быстрее)' : 'Смотреть в 1080p HD';
+          s.src = isHd ? hd : src; v.load();
+          v.addEventListener('loadedmetadata', function () {
+            v.currentTime = at;
+            if (playing) { var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+          }, { once: true });
+        });
+        pmeta.appendChild(document.createTextNode(' '));
+        pmeta.appendChild(q);
+      }
       var p = v.play(); // по клику пользователя, со звуком — это его явное действие
       if (p && p.catch) p.catch(function () {});
     }

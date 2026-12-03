@@ -29,7 +29,8 @@
       "format": "9:16",
       "aspect": "9:16",
       "cover": "assets/covers/business-vlog-4m.jpg",
-      "video": "assets/video/business-vlog-4m.mp4",
+      "video": "assets/video/business-vlog-4m-720.mp4",
+      "video_hd": "assets/video/business-vlog-4m.mp4",
       "external_url": "",
       "hero": true,
       "case": {

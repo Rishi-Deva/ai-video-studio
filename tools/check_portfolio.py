@@ -16,7 +16,7 @@ for i, it in enumerate(data.get("items", [])):
     if it.get("category") not in cats: err.append(f"{n}: неизвестная категория {it.get('category')}")
     if it.get("type") not in ("demo", "own", "client", "test"): err.append(f"{n}: type должен быть demo/own/client/test")
     if it.get("aspect") not in ("9:16", "16:9"): err.append(f"{n}: aspect должен быть 9:16 или 16:9")
-    for k in ("cover", "video"):
+    for k in ("cover", "video", "video_hd"):
         p = it.get(k)
         if p and not p.startswith("https://"):
             f = os.path.join(ROOT, p)
