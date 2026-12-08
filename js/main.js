@@ -147,10 +147,11 @@
     var cs = item.case, wide = !!(cs.cover && item.cover);
     var d = el('article', 'case reveal' + (wide ? ' case--wide' : ''));
     d.id = 'case-' + item.id;
+    if (wide && item.aspect === '16:9') d.classList.add('case--landscape');
     var txt = d;
     if (wide) { // расширенный кейс: обложка-кнопка + текст
-      var m = el('button', 'case__cover'); m.type = 'button'; m.setAttribute('aria-label', 'Смотреть: ' + item.title);
-      var im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.width = 540; im.height = 960;
+      var m = el('button', 'case__cover' + (item.aspect === '16:9' ? ' case__cover--wide' : '')); m.type = 'button'; m.setAttribute('aria-label', 'Смотреть: ' + item.title);
+      var im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.width = 540; im.height = item.aspect === '16:9' ? 304 : 960;
       im.src = safeUrl(item.cover); m.appendChild(im); m.appendChild(el('span', 'play'));
       m.addEventListener('click', function () { openPlayer(item); });
       d.appendChild(m); txt = el('div', 'case__body'); d.appendChild(txt);
