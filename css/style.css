@@ -142,7 +142,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .case h3{font-size:1.2rem;margin:0}
 .case dl{margin:0;display:grid;gap:10px}
 .case dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--acc3);font-weight:600}
-.case dd{margin:0;color:#cfcde0;font-size:.95rem}
+.case dd{margin:0;white-space:pre-line;color:#cfcde0;font-size:.95rem}
 .case .btn{margin-top:auto;align-self:flex-start}
 
 /* шаги */
