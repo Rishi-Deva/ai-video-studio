@@ -92,6 +92,14 @@ GitHub Pages обновится через 1–2 минуты.
 - Web-версии (H.264 + AAC, 30 FPS, faststart): 720×1280 ≈19 МБ (по умолчанию), 1080×1920 ≈29 МБ (по кнопке).
 - Прямая ссылка на кейс: https://rishi-deva.github.io/ai-video-studio/#case-three-states
 
+## Источники материалов: «Пауза» (pause)
+Авторский демонстрационный проект студии (не заказ). Ролик 35,9 с, 1080×1920, 30 FPS.
+- Mixkit Stock Video Free License (страницы клипов проверены 13.12.2026): [4701](https://mixkit.co/free-stock-video/worried-and-sad-man-with-his-head-down-4701/), [28889](https://mixkit.co/free-stock-video/glass-hourglass-close-up-on-a-black-background-28889/), [100252](https://mixkit.co/free-stock-video/pouring-tea-into-a-cup-on-a-rustic-table-setting-100252/), [3311](https://mixkit.co/free-stock-video/pine-branches-in-winter-3311/), [566](https://mixkit.co/free-stock-video/closeup-of-lavender-field-566/).
+- Pexels License: [7534964](https://www.pexels.com/video/7534964/).
+- Голос — локальный синтез Chatterbox (MIT) голосом владельца студии; музыка и эффекты синтезированы кодом. Шрифты Playfair Display, Manrope (SIL OFL).
+- Web-версии (H.264 + AAC, faststart): 720×1280 ≈6 МБ, 1080×1920 ≈13 МБ. Обложка — кадр финальной сцены и волна настоящей озвучки.
+- Прямая ссылка на кейс: https://rishi-deva.github.io/ai-video-studio/#case-pause
+
 ## Регламент публикации новой работы (обязателен)
 Публикация считается завершённой только после выполнения всех применимых пунктов:
 1. Видео добавлено в портфолио (`assets/video/`, web-версия с faststart).
