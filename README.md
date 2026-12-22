@@ -117,3 +117,6 @@ GitHub Pages обновится через 1–2 минуты.
 9. Проверена фактическая публикация на GitHub Pages (живые URL отдают 200, ролик воспроизводится).
 10. Ранее опубликованные работы и кейсы сохранены.
 Авторство сторонних материалов — в разделе «Источники материалов» этого README.
+
+## Уничтожение Кракатау (krakatau)
+Демо с ИИ-реконструкциями. [Бали · Pexels](https://www.pexels.com/video/bali-18023425/), [Волны · Pexels](https://www.pexels.com/video/waves-crashing-to-the-shore-1536350/), [Килауэа 2018 · USGS](https://www.usgs.gov/media/videos/kilauea-volcano-summit-eruption-may-24-2018), [Килауэа 2025 · USGS](https://www.usgs.gov/media/videos/january-22-2025-kilauea-episode-5-lava-fountain-high-resolution-video), [LTX-2.3](https://huggingface.co/spaces/Lightricks/LTX-2-3), [Wan 2.2](https://huggingface.co/spaces/linoyts/wan2-2-i2v-rCM).
