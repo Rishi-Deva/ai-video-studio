@@ -208,3 +208,12 @@ ul,ol{margin:0;padding:0;list-style:none}
 .player__q{margin-left:8px}
 .case__cover--wide{aspect-ratio:16/9;max-width:560px}
 @media (min-width:900px){.case--wide.case--landscape{grid-template-columns:minmax(320px,440px) 1fr}}
+
+/* раздел «Конференции» */
+@media (min-width:980px){.feat--4{grid-template-columns:repeat(4,1fr)}}
+.cards--dense{grid-auto-flow:row dense}
+.conf-works{margin-top:32px}
+.conf-works[hidden]{display:none}
+.conf-note{margin:24px 0}
+.nav a,.brand span{white-space:nowrap}
+@media (min-width:861px) and (max-width:980px){.nav{gap:15px}.nav a:not(.btn){font-size:.9rem}}

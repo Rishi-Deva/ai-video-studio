@@ -188,8 +188,13 @@
     if (!r.ok) throw new Error(r.status); return r.json();
   }).then(function (data) {
     var cats = data.categories || {}, items = (data.items || []).filter(function (i) { return i && i.published !== false; });
-    var nodes = [];
-    items.forEach(function (i) { var n = card(i, cats); box.appendChild(n); nodes.push(n); });
+    var nodes = [], confBox = document.getElementById('conf-cards');
+    // работы направления «Конференции» живут в своём разделе, остальные — в общей сетке
+    var conf = confBox ? items.filter(function (i) { return i.category === 'conference'; }) : [];
+    var general = items.filter(function (i) { return conf.indexOf(i) < 0; });
+    general.forEach(function (i) { var n = card(i, cats); box.appendChild(n); nodes.push(n); });
+    conf.forEach(function (i) { var n = card(i, cats); confBox.appendChild(n); nodes.push(n); });
+    if (conf.length) confBox.hidden = false;
     var cl = document.getElementById('cases-list');
     items.filter(function (i) { return i.case; }).forEach(function (i) { var n = caseBlock(i); cl.appendChild(n); nodes.push(n); });
     if (!cl.children.length) document.getElementById('cases').hidden = true;
@@ -202,13 +207,13 @@
       ph.appendChild(im); reel.appendChild(ph);
     });
     filters.forEach(function (f) { // счётчики работ в фильтрах
-      var k = f.dataset.filter, n = k === 'all' ? items.length : items.filter(function (i) { return i.category === k; }).length;
+      var k = f.dataset.filter, n = k === 'all' ? general.length : general.filter(function (i) { return i.category === k; }).length;
       var c = f.querySelector('.filter__n') || f.appendChild(el('span', 'filter__n'));
       c.textContent = String(n); c.setAttribute('aria-label', n + ' работ');
     });
     observe(nodes);
-    // прямая ссылка на кейс (#case-id): блок появляется после загрузки данных, прокручиваем к нему сами
-    var target = location.hash.indexOf('#case-') === 0 && document.getElementById(location.hash.slice(1));
+    // прямая ссылка на кейс (#case-id, #conference): высота страницы меняется после загрузки данных, прокручиваем к нему сами
+    var target = /^#(case-|conference$)/.test(location.hash) && document.getElementById(location.hash.slice(1));
     if (target) {
       target.classList.add('is-in');
       var go = function () { target.scrollIntoView({ behavior: 'auto', block: 'start' }); };

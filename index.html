@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' https:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>AI Video Studio — рекламные ролики и видеомонтаж с ИИ</title>
-<meta name="description" content="AI Video Studio — независимая студия видеопроизводства: рекламные ролики полного цикла и VSL, в том числе на английском языке, AI Cinematic и генеративная реклама, документальные реконструкции, 3D VFX и реклама для LED-экранов, монтаж Reels, Shorts, TikTok, VK Клипов, экспертных эфиров и бизнес-влогов с моушн-дизайном и цветокоррекцией. От идеи до готового видео.">
+<meta name="description" content="AI Video Studio — независимая студия видеопроизводства: рекламные ролики полного цикла и VSL, в том числе на английском языке, AI Cinematic и генеративная реклама, документальные реконструкции, 3D VFX и реклама для LED-экранов, монтаж Reels, Shorts, TikTok, VK Клипов, экспертных эфиров и бизнес-влогов с моушн-дизайном и цветокоррекцией, постобработка конференций и деловых мероприятий. От идеи до готового видео.">
 <meta name="theme-color" content="#0b0b10">
 <link rel="canonical" href="https://rishi-deva.github.io/ai-video-studio/">
 <meta property="og:type" content="website">
@@ -38,6 +38,7 @@
     <nav class="nav" id="nav" aria-label="Основная навигация">
       <a href="#ads">Реклама</a>
       <a href="#editing">Монтаж</a>
+      <a href="#conference">Конференции</a>
       <a href="#portfolio">Портфолио</a>
       <a href="#process">Процесс</a>
       <a href="#about">О студии</a>
@@ -120,8 +121,30 @@
     </div>
   </section>
 
+  <!-- 3а. Конференции: карточки работ (category: conference) выводит js/main.js -->
+  <section class="sec" id="conference" aria-labelledby="cf-h">
+    <div class="wrap">
+      <p class="eyebrow">Направление 03 · Conference Production</p>
+      <h2 id="cf-h">Видео&shy;производство конференций</h2>
+      <p class="lead narrow">Постобработка конференций, конгрессов и деловых мероприятий: из записей камер, звука и презентаций собираем выступления, дискуссии, короткие клипы и фильм о событии в едином оформлении.</p>
+      <ul class="feat feat--4">
+        <li><h3>Конференции и конгрессы</h3><p>Монтаж выступлений: чистое начало и конец, титры с именами и должностями, ровный звук.</p></li>
+        <li><h3>Многокамерный монтаж</h3><p>Синхронизация камер и рекордера, смена планов по говорящему.</p></li>
+        <li><h3>Выступления с презентациями</h3><p>Слайд и докладчик в одном кадре, крупный слайд там, где он важнее.</p></li>
+        <li><h3>Панельные дискуссии</h3><p>Общие и крупные планы, реакции собеседников, подписи участников.</p></li>
+        <li><h3>Экспертные Reels и Shorts</h3><p>Сильные мысли спикеров в вертикальном формате с субтитрами по словам.</p></li>
+        <li><h3>Отчётные и имиджевые фильмы</h3><p>Короткий фильм о событии из вашей съёмки: атмосфера, цитаты, музыка.</p></li>
+        <li><h3>Субтитры и фирменный стиль</h3><p>Субтитры, заставки, плашки и цвета мероприятия во всех материалах.</p></li>
+        <li><h3>Пакетная постобработка</h3><p>Записи, клипы, субтитры, главы и расшифровки одним комплектом.</p></li>
+      </ul>
+      <div class="cards cards--dense conf-works" id="conf-cards" hidden></div>
+      <p class="small muted conf-note" id="conf-note">Демонстрационные работы направления готовятся к публикации.</p>
+      <a class="btn" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Обсудить мероприятие</a>
+    </div>
+  </section>
+
   <!-- 4. Портфолио -->
-  <section class="sec" id="portfolio" aria-labelledby="pf-h">
+  <section class="sec sec--alt" id="portfolio" aria-labelledby="pf-h">
     <div class="wrap">
       <div class="head-row">
         <div>
@@ -143,7 +166,7 @@
   </section>
 
   <!-- 5. Кейсы -->
-  <section class="sec sec--alt" id="cases" aria-labelledby="cs-h">
+  <section class="sec" id="cases" aria-labelledby="cs-h">
     <div class="wrap">
       <p class="eyebrow">Как это было сделано</p>
       <h2 id="cs-h">Кейсы</h2>
@@ -152,7 +175,7 @@
   </section>
 
   <!-- 6. Процесс -->
-  <section class="sec" id="process" aria-labelledby="pr-h">
+  <section class="sec sec--alt" id="process" aria-labelledby="pr-h">
     <div class="wrap">
       <p class="eyebrow">Процесс</p>
       <h2 id="pr-h">Как создаётся рекламный ролик</h2>
@@ -168,7 +191,7 @@
   </section>
 
   <!-- 7. Технологии -->
-  <section class="sec sec--alt" id="tech" aria-labelledby="tc-h">
+  <section class="sec" id="tech" aria-labelledby="tc-h">
     <div class="wrap">
       <p class="eyebrow">Собственные технологии</p>
       <h2 id="tc-h">Технологические возможности</h2>
@@ -176,6 +199,7 @@
       <ul class="tech">
         <li><b>Распознавание речи</b><span>транскрипция дублей, поиск оговорок, синхронные субтитры</span></li>
         <li><b>Многослойные композиции</b><span>анимация иллюстраций по слоям, «видео в видео», сетки и текст за героем</span></li>
+        <li><b>Синхронизация камер</b><span>сведение нескольких камер и рекордера по общему звуку мероприятия</span></li>
         <li><b>Монтаж кодом</b><span>воспроизводимый монтаж: любая правка без потери предыдущей работы</span></li>
         <li><b>Компьютерное зрение</b><span>трекинг рук, головы и объектов, сегментация человека, ротоскопинг</span></li>
         <li><b>Моушн-графика</b><span>программная анимация титров, схем и интерфейсов, пространственная типографика, инфографика</span></li>
@@ -198,7 +222,7 @@
   </section>
 
   <!-- 8. Основатель -->
-  <section class="sec" id="about" aria-labelledby="ab-h">
+  <section class="sec sec--alt" id="about" aria-labelledby="ab-h">
     <div class="wrap split">
       <div>
         <p class="eyebrow">О студии</p>
