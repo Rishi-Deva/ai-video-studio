@@ -20,6 +20,12 @@
   }
 
   /* меню */
+  /* открытие по ссылке с якорем: до конца загрузки прокрутка мгновенная, иначе анимация сбивается, пока страница растёт */
+  if (location.hash.length > 1) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.addEventListener('load', function () { setTimeout(function () { document.documentElement.style.scrollBehavior = ''; }, 300); }, { once: true });
+  }
+
   var burger = document.querySelector('.burger'), nav = document.getElementById('nav');
   if (burger) {
     burger.addEventListener('click', function () {
@@ -216,7 +222,9 @@
     var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (target) {
       target.classList.add('is-in');
-      var go = function () { target.scrollIntoView({ behavior: 'auto', block: 'start' }); };
+      var moved = false; // посетитель уже листает сам — не возвращаем его к якорю
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { window.addEventListener(e, function () { moved = true; }, { once: true, passive: true }); });
+      var go = function () { if (!moved) target.scrollIntoView({ behavior: 'instant', block: 'start' }); };
       go(); if (document.readyState !== 'complete') window.addEventListener('load', go, { once: true });
     }
   }).catch(function () {
