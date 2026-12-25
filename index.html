@@ -28,7 +28,7 @@
 <body data-portfolio="data/portfolio.json">
 <a class="skip" href="#main">Перейти к содержанию</a>
 
-<header class="top" id="top">
+<header class="top">
   <div class="wrap top__in">
     <a class="brand" href="#top" aria-label="AI Video Studio — на главную">
       <img src="assets/img/logo.svg" width="36" height="36" alt="">
@@ -38,8 +38,8 @@
     <nav class="nav" id="nav" aria-label="Основная навигация">
       <a href="#ads">Реклама</a>
       <a href="#editing">Монтаж</a>
-      <a href="#conference">Конференции</a>
       <a href="#portfolio">Портфолио</a>
+      <a href="#conference">Конференции</a>
       <a href="#process">Процесс</a>
       <a href="#about">О студии</a>
       <a class="btn btn--sm" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Telegram</a>
@@ -121,47 +121,53 @@
     </div>
   </section>
 
-  <!-- 3а. Конференции: карточки работ (category: conference) выводит js/main.js -->
-  <section class="sec" id="conference" aria-labelledby="cf-h">
-    <div class="wrap">
-      <p class="eyebrow">Направление 03 · Conference Production</p>
-      <h2 id="cf-h">Видео&shy;производство конференций</h2>
-      <p class="lead narrow">Постобработка конференций, конгрессов и деловых мероприятий: из записей камер, звука и презентаций собираем выступления, дискуссии, короткие клипы и фильм о событии в едином оформлении.</p>
-      <ul class="feat feat--4">
-        <li><h3>Конференции и конгрессы</h3><p>Монтаж выступлений: чистое начало и конец, титры с именами и должностями, ровный звук.</p></li>
-        <li><h3>Многокамерный монтаж</h3><p>Синхронизация камер и рекордера, смена планов по говорящему.</p></li>
-        <li><h3>Выступления с презентациями</h3><p>Слайд и докладчик в одном кадре, крупный слайд там, где он важнее.</p></li>
-        <li><h3>Панельные дискуссии</h3><p>Общие и крупные планы, реакции собеседников, подписи участников.</p></li>
-        <li><h3>Экспертные Reels и Shorts</h3><p>Сильные мысли спикеров в вертикальном формате с субтитрами по словам.</p></li>
-        <li><h3>Отчётные и имиджевые фильмы</h3><p>Короткий фильм о событии из вашей съёмки: атмосфера, цитаты, музыка.</p></li>
-        <li><h3>Субтитры и фирменный стиль</h3><p>Субтитры, заставки, плашки и цвета мероприятия во всех материалах.</p></li>
-        <li><h3>Пакетная постобработка</h3><p>Записи, клипы, субтитры, главы и расшифровки одним комплектом.</p></li>
-      </ul>
-      <div class="cards cards--dense conf-works" id="conf-cards" hidden></div>
-      <p class="small muted conf-note" id="conf-note">Ролики раздела — демонстрации студии на открытых записях, не коммерческие заказы. Организаторы и участники мероприятий со студией не связаны. Источники и лицензии указаны в кейсах.</p>
-      <a class="btn" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Обсудить мероприятие</a>
-    </div>
-  </section>
-
-  <!-- 4. Портфолио -->
-  <section class="sec sec--alt" id="portfolio" aria-labelledby="pf-h">
-    <div class="wrap">
-      <div class="head-row">
-        <div>
-          <p class="eyebrow">Работы</p>
-          <h2 id="pf-h">Портфолио</h2>
-        </div>
-        <div class="filters" role="group" aria-label="Фильтр по направлениям">
-          <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">Все</button>
-          <button type="button" class="filter" data-filter="advertising" aria-pressed="false">Реклама</button>
-          <button type="button" class="filter" data-filter="editing" aria-pressed="false">Монтаж</button>
-          <button type="button" class="filter" data-filter="vfx" aria-pressed="false">3D / VFX</button>
-          <button type="button" class="filter" data-filter="documentary" aria-pressed="false">Документальное видео</button>
+  <!-- 4. Портфолио: общий раздел всех работ. Карточки выводит js/main.js: конференции — в #conf-cards, остальные — в #cards -->
+  <section id="portfolio" aria-labelledby="pf-h">
+    <div class="sec">
+      <div class="wrap">
+        <p class="eyebrow">Работы</p>
+        <h2 id="pf-h">Портфолио</h2>
+        <!-- 4а. Конференции -->
+        <div class="folio-conf" id="conference" role="region" aria-labelledby="cf-h">
+        <p class="eyebrow">Направление 03 · Conference Production</p>
+        <h3 class="folio-h" id="cf-h">Видео&shy;производство конференций</h3>
+        <p class="lead narrow">Постобработка конференций, конгрессов и деловых мероприятий: из записей камер, звука и презентаций собираем выступления, дискуссии, короткие клипы и фильм о событии в едином оформлении.</p>
+        <div class="cards cards--dense conf-works" id="conf-cards" hidden></div>
+        <p class="small muted conf-note" id="conf-note">Ролики раздела — демонстрации студии на открытых записях, не коммерческие заказы. Организаторы и участники мероприятий со студией не связаны. Источники и лицензии указаны в кейсах.</p>
+        <ul class="feat feat--4 conf-feat">
+          <li><h3>Конференции и конгрессы</h3><p>Монтаж выступлений: чистое начало и конец, титры с именами и должностями, ровный звук.</p></li>
+          <li><h3>Многокамерный монтаж</h3><p>Синхронизация камер и рекордера, смена планов по говорящему.</p></li>
+          <li><h3>Выступления с презентациями</h3><p>Слайд и докладчик в одном кадре, крупный слайд там, где он важнее.</p></li>
+          <li><h3>Панельные дискуссии</h3><p>Общие и крупные планы, реакции собеседников, подписи участников.</p></li>
+          <li><h3>Экспертные Reels и Shorts</h3><p>Сильные мысли спикеров в вертикальном формате с субтитрами по словам.</p></li>
+          <li><h3>Отчётные и имиджевые фильмы</h3><p>Короткий фильм о событии из вашей съёмки: атмосфера, цитаты, музыка.</p></li>
+          <li><h3>Субтитры и фирменный стиль</h3><p>Субтитры, заставки, плашки и цвета мероприятия во всех материалах.</p></li>
+          <li><h3>Пакетная постобработка</h3><p>Записи, клипы, субтитры, главы и расшифровки одним комплектом.</p></li>
+        </ul>
+        <a class="btn" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Обсудить мероприятие</a>
         </div>
       </div>
-      <div class="cards" id="cards" aria-live="polite"></div>
-      <noscript><p class="muted">Для просмотра портфолио включите JavaScript.</p></noscript>
-      <p class="small muted legend"><span class="tag tag--demo">Демо</span> — демонстрационный проект студии. <span class="tag tag--own">Авторский</span> — собственный проект студии. <span class="tag tag--test">Тестовое задание</span> — работа для потенциального заказчика, опубликована с разрешения.</p>
+    </div>
+    <!-- 4б. Остальные направления -->
+    <div class="sec sec--alt" id="works" role="region" aria-labelledby="wk-h">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <p class="eyebrow">Другие направления</p>
+            <h3 class="folio-h" id="wk-h">Реклама, монтаж и&nbsp;VFX</h3>
+          </div>
+          <div class="filters" role="group" aria-label="Фильтр по направлениям">
+            <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">Все</button>
+            <button type="button" class="filter" data-filter="advertising" aria-pressed="false">Реклама</button>
+            <button type="button" class="filter" data-filter="editing" aria-pressed="false">Монтаж</button>
+            <button type="button" class="filter" data-filter="vfx" aria-pressed="false">3D / VFX</button>
+            <button type="button" class="filter" data-filter="documentary" aria-pressed="false">Документальное видео</button>
+          </div>
+        </div>
+        <div class="cards" id="cards" aria-live="polite"></div>
+        <noscript><p class="muted">Для просмотра портфолио включите JavaScript.</p></noscript>
+        <p class="small muted legend"><span class="tag tag--demo">Демо</span> — демонстрационный проект студии. <span class="tag tag--own">Авторский</span> — собственный проект студии. <span class="tag tag--test">Тестовое задание</span> — работа для потенциального заказчика, опубликована с разрешения.</p>
+      </div>
     </div>
   </section>
 

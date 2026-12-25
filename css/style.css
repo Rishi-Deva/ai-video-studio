@@ -223,3 +223,9 @@ ul,ol{margin:0;padding:0;list-style:none}
   .conf-works .card:not(.card--wide) .card__media{flex:0 0 200px;align-self:flex-start}
 }
 .conf-works .card__dur{color:#fff}
+
+/* портфолио: конференции и остальные направления внутри общего раздела */
+.folio-conf{margin-top:40px;scroll-margin-top:96px}
+.folio-h{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.head-row .folio-h{margin:0}
+.conf-feat{margin-bottom:32px}

@@ -189,7 +189,7 @@
   }).then(function (data) {
     var cats = data.categories || {}, items = (data.items || []).filter(function (i) { return i && i.published !== false; });
     var nodes = [], confBox = document.getElementById('conf-cards');
-    // работы направления «Конференции» живут в своём разделе, остальные — в общей сетке
+    // внутри портфолио: работы «Конференций» — в первом блоке, остальные — в общей сетке
     var conf = confBox ? items.filter(function (i) { return i.category === 'conference'; }) : [];
     var general = items.filter(function (i) { return conf.indexOf(i) < 0; });
     general.forEach(function (i) { var n = card(i, cats); box.appendChild(n); nodes.push(n); });
@@ -212,8 +212,8 @@
       c.textContent = String(n); c.setAttribute('aria-label', n + ' работ');
     });
     observe(nodes);
-    // прямая ссылка на кейс (#case-id, #conference): высота страницы меняется после загрузки данных, прокручиваем к нему сами
-    var target = /^#(case-|conference$)/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    // прямая ссылка с якорем (#case-id, #portfolio, #process…): высота страницы меняется после загрузки данных, прокручиваем к нему сами
+    var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (target) {
       target.classList.add('is-in');
       var go = function () { target.scrollIntoView({ behavior: 'auto', block: 'start' }); };
