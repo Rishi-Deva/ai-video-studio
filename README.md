@@ -125,3 +125,9 @@ GitHub Pages обновится через 1–2 минуты.
 
 ## Уничтожение Кракатау (krakatau)
 Демо с ИИ-реконструкциями. [Бали · Pexels](https://www.pexels.com/video/bali-18023425/), [Волны · Pexels](https://www.pexels.com/video/waves-crashing-to-the-shore-1536350/), [Килауэа 2018 · USGS](https://www.usgs.gov/media/videos/kilauea-volcano-summit-eruption-may-24-2018), [Килауэа 2025 · USGS](https://www.usgs.gov/media/videos/january-22-2025-kilauea-episode-5-lava-fountain-high-resolution-video), [LTX-2.3](https://huggingface.co/spaces/Lightricks/LTX-2-3), [Wan 2.2](https://huggingface.co/spaces/linoyts/wan2-2-i2v-rCM).
+
+## Источники материалов: Conference Production
+Демонстрации студии на открытых записях, не заказы. Организаторы и участники со студией не связаны. Использованы фрагменты, монтаж изменён.
+- conference-film, conference-panel, conference-clip-panel: [«Matrix in Public Sector — Panel Discussion»](https://media.ccc.de/v/matrix-conference-2026-100965-matrix-in-public-sector-panel-discussion), The Matrix Conference 2026, media.ccc.de, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); ролики распространяются на тех же условиях. Крупные планы вырезаны из записи одной камеры; музыка фильма создана в студии.
+- conference-clip-talk: Jean Rintoul, [«Low Cost Non-Invasive Biomedical Imaging»](https://media.ccc.de/v/34c3-8948-low_cost_non-invasive_biomedical_imaging), 34C3, media.ccc.de, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- conference-multicam: [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/), ES2008a, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
