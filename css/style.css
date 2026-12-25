@@ -217,3 +217,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .conf-note{margin:24px 0}
 .nav a,.brand span{white-space:nowrap}
 @media (min-width:861px) and (max-width:980px){.nav{gap:15px}.nav a:not(.btn){font-size:.9rem}}
+@media (min-width:900px){ /* три горизонтальные работы в ряд, под ними два вертикальных клипа */
+  .conf-works{grid-template-columns:repeat(6,1fr)}
+  .conf-works .card:not(.card--wide){grid-column:span 3;flex-direction:row}
+  .conf-works .card:not(.card--wide) .card__media{flex:0 0 200px;align-self:flex-start}
+}
+.conf-works .card__dur{color:#fff}
