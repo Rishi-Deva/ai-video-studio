@@ -37,11 +37,11 @@
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span></button>
     <nav class="nav" id="nav" aria-label="Основная навигация">
       <a href="#portfolio">Портфолио</a>
+      <a href="#conference">Конференции</a>
       <a href="#ads">Реклама</a>
       <a href="#editing">Монтаж</a>
       <a href="#process">Процесс</a>
       <a href="#about">О студии</a>
-      <a href="#conference">Конференции</a>
       <a class="btn btn--sm" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Telegram</a>
     </nav>
   </div>
@@ -97,8 +97,31 @@
     </div>
   </section>
 
-  <!-- 4. Реклама -->
-  <section class="sec" id="ads" aria-labelledby="ads-h">
+  <!-- 4. Конференции: после основных работ и кейсов, до услуг -->
+  <section class="sec" id="conference" aria-labelledby="cf-h">
+    <div class="wrap">
+        <p class="eyebrow">Направление 03 · Conference Production</p>
+        <h2 id="cf-h">Видео&shy;производство конференций</h2>
+        <p class="lead narrow">Постобработка конференций, конгрессов и деловых мероприятий: из записей камер, звука и презентаций собираем выступления, дискуссии, короткие клипы и фильм о событии в едином оформлении.</p>
+        <div class="cards cards--dense conf-works" id="conf-cards" hidden></div>
+        <p class="small muted conf-note" id="conf-note">Ролики раздела — демонстрации студии на открытых записях, не коммерческие заказы. Организаторы и участники мероприятий со студией не связаны. Источники и лицензии указаны в кейсах.</p>
+        <ul class="feat feat--4 conf-feat">
+          <li><h3>Конференции и конгрессы</h3><p>Монтаж выступлений: чистое начало и конец, титры с именами и должностями, ровный звук.</p></li>
+          <li><h3>Многокамерный монтаж</h3><p>Синхронизация камер и рекордера, смена планов по говорящему.</p></li>
+          <li><h3>Выступления с презентациями</h3><p>Слайд и докладчик в одном кадре, крупный слайд там, где он важнее.</p></li>
+          <li><h3>Панельные дискуссии</h3><p>Общие и крупные планы, реакции собеседников, подписи участников.</p></li>
+          <li><h3>Экспертные Reels и Shorts</h3><p>Сильные мысли спикеров в вертикальном формате с субтитрами по словам.</p></li>
+          <li><h3>Отчётные и имиджевые фильмы</h3><p>Короткий фильм о событии из вашей съёмки: атмосфера, цитаты, музыка.</p></li>
+          <li><h3>Субтитры и фирменный стиль</h3><p>Субтитры, заставки, плашки и цвета мероприятия во всех материалах.</p></li>
+          <li><h3>Пакетная постобработка</h3><p>Записи, клипы, субтитры, главы и расшифровки одним комплектом.</p></li>
+        </ul>
+        <a class="btn" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Обсудить мероприятие</a>
+        <div class="cases conf-cases" id="conf-cases-list"></div>
+    </div>
+  </section>
+
+  <!-- 5. Реклама -->
+  <section class="sec sec--alt" id="ads" aria-labelledby="ads-h">
     <div class="wrap split">
       <div>
         <p class="eyebrow">Направление 01 · AI Advertising</p>
@@ -132,8 +155,8 @@
     <p class="wrap small muted">Студия не оказывает услуги медиабаинга и настройки таргетинга и не обещает гарантированного роста продаж — мы отвечаем за качество самого видео.</p>
   </section>
 
-  <!-- 5. Монтаж -->
-  <section class="sec sec--alt" id="editing" aria-labelledby="ed-h">
+  <!-- 6. Монтаж -->
+  <section class="sec" id="editing" aria-labelledby="ed-h">
     <div class="wrap">
       <p class="eyebrow">Направление 02 · AI Video Editing</p>
       <h2 id="ed-h">Профессиональный видеомонтаж</h2>
@@ -152,8 +175,8 @@
     </div>
   </section>
 
-  <!-- 6. Процесс -->
-  <section class="sec" id="process" aria-labelledby="pr-h">
+  <!-- 7. Процесс -->
+  <section class="sec sec--alt" id="process" aria-labelledby="pr-h">
     <div class="wrap">
       <p class="eyebrow">Процесс</p>
       <h2 id="pr-h">Как создаётся рекламный ролик</h2>
@@ -168,8 +191,8 @@
     </div>
   </section>
 
-  <!-- 7. Технологии -->
-  <section class="sec sec--alt" id="tech" aria-labelledby="tc-h">
+  <!-- 8. Технологии -->
+  <section class="sec" id="tech" aria-labelledby="tc-h">
     <div class="wrap">
       <p class="eyebrow">Собственные технологии</p>
       <h2 id="tc-h">Технологические возможности</h2>
@@ -199,8 +222,8 @@
     </div>
   </section>
 
-  <!-- 8. Основатель -->
-  <section class="sec" id="about" aria-labelledby="ab-h">
+  <!-- 9. Основатель -->
+  <section class="sec sec--alt" id="about" aria-labelledby="ab-h">
     <div class="wrap split">
       <div>
         <p class="eyebrow">О студии</p>
@@ -213,7 +236,7 @@
     </div>
   </section>
 
-  <!-- 9. Контакты -->
+  <!-- 10. Контакты -->
   <section class="sec contact" id="contact" aria-labelledby="ct-h">
     <div class="wrap contact__in">
       <h2 id="ct-h">Обсудим ваш ролик?</h2>
@@ -222,29 +245,6 @@
         <a class="btn btn--lg" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Обсудить сотрудничество</a>
         <a class="btn btn--ghost btn--lg" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Telegram: @EnemyPublic</a>
       </div>
-    </div>
-  </section>
-
-  <!-- 10. Конференции: в конце страницы, чтобы не заслонять основные работы -->
-  <section class="sec sec--alt" id="conference" aria-labelledby="cf-h">
-    <div class="wrap">
-        <p class="eyebrow">Направление 03 · Conference Production</p>
-        <h2 id="cf-h">Видео&shy;производство конференций</h2>
-        <p class="lead narrow">Постобработка конференций, конгрессов и деловых мероприятий: из записей камер, звука и презентаций собираем выступления, дискуссии, короткие клипы и фильм о событии в едином оформлении.</p>
-        <div class="cards cards--dense conf-works" id="conf-cards" hidden></div>
-        <p class="small muted conf-note" id="conf-note">Ролики раздела — демонстрации студии на открытых записях, не коммерческие заказы. Организаторы и участники мероприятий со студией не связаны. Источники и лицензии указаны в кейсах.</p>
-        <ul class="feat feat--4 conf-feat">
-          <li><h3>Конференции и конгрессы</h3><p>Монтаж выступлений: чистое начало и конец, титры с именами и должностями, ровный звук.</p></li>
-          <li><h3>Многокамерный монтаж</h3><p>Синхронизация камер и рекордера, смена планов по говорящему.</p></li>
-          <li><h3>Выступления с презентациями</h3><p>Слайд и докладчик в одном кадре, крупный слайд там, где он важнее.</p></li>
-          <li><h3>Панельные дискуссии</h3><p>Общие и крупные планы, реакции собеседников, подписи участников.</p></li>
-          <li><h3>Экспертные Reels и Shorts</h3><p>Сильные мысли спикеров в вертикальном формате с субтитрами по словам.</p></li>
-          <li><h3>Отчётные и имиджевые фильмы</h3><p>Короткий фильм о событии из вашей съёмки: атмосфера, цитаты, музыка.</p></li>
-          <li><h3>Субтитры и фирменный стиль</h3><p>Субтитры, заставки, плашки и цвета мероприятия во всех материалах.</p></li>
-          <li><h3>Пакетная постобработка</h3><p>Записи, клипы, субтитры, главы и расшифровки одним комплектом.</p></li>
-        </ul>
-        <a class="btn" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Обсудить мероприятие</a>
-        <div class="cases conf-cases" id="conf-cases-list"></div>
     </div>
   </section>
 </main>
