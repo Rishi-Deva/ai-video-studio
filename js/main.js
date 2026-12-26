@@ -195,14 +195,14 @@
   }).then(function (data) {
     var cats = data.categories || {}, items = (data.items || []).filter(function (i) { return i && i.published !== false; });
     var nodes = [], confBox = document.getElementById('conf-cards');
-    // внутри портфолио: работы «Конференций» — в первом блоке, остальные — в общей сетке
+    // работы и кейсы «Конференций» — в своём разделе внизу страницы, остальные — в портфолио
     var conf = confBox ? items.filter(function (i) { return i.category === 'conference'; }) : [];
     var general = items.filter(function (i) { return conf.indexOf(i) < 0; });
     general.forEach(function (i) { var n = card(i, cats); box.appendChild(n); nodes.push(n); });
     conf.forEach(function (i) { var n = card(i, cats); confBox.appendChild(n); nodes.push(n); });
     if (conf.length) confBox.hidden = false;
-    var cl = document.getElementById('cases-list');
-    items.filter(function (i) { return i.case; }).forEach(function (i) { var n = caseBlock(i); cl.appendChild(n); nodes.push(n); });
+    var cl = document.getElementById('cases-list'), ccl = document.getElementById('conf-cases-list') || cl;
+    items.filter(function (i) { return i.case; }).forEach(function (i) { var n = caseBlock(i); (conf.indexOf(i) < 0 ? cl : ccl).appendChild(n); nodes.push(n); });
     if (!cl.children.length) document.getElementById('cases').hidden = true;
     var reel = document.getElementById('heroReel');
     var heroes = items.filter(function (i) { return i.hero && i.cover; }).slice(0, 3);

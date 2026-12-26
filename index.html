@@ -36,12 +36,12 @@
     </a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span></button>
     <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#portfolio">Портфолио</a>
       <a href="#ads">Реклама</a>
       <a href="#editing">Монтаж</a>
-      <a href="#portfolio">Портфолио</a>
-      <a href="#conference">Конференции</a>
       <a href="#process">Процесс</a>
       <a href="#about">О студии</a>
+      <a href="#conference">Конференции</a>
       <a class="btn btn--sm" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Telegram</a>
     </nav>
   </div>
@@ -66,7 +66,38 @@
     </div>
   </section>
 
-  <!-- 2. Реклама -->
+  <!-- 2. Портфолио: основные работы. Карточки выводит js/main.js (конференции — в разделе #conference внизу) -->
+  <section class="sec sec--works" id="portfolio" aria-labelledby="pf-h">
+    <div class="wrap" id="works">
+        <div class="head-row">
+          <div>
+            <p class="eyebrow">Работы</p>
+            <h2 id="pf-h">Портфолио</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Фильтр по направлениям">
+            <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">Все</button>
+            <button type="button" class="filter" data-filter="advertising" aria-pressed="false">Реклама</button>
+            <button type="button" class="filter" data-filter="editing" aria-pressed="false">Монтаж</button>
+            <button type="button" class="filter" data-filter="vfx" aria-pressed="false">3D / VFX</button>
+            <button type="button" class="filter" data-filter="documentary" aria-pressed="false">Документальное видео</button>
+          </div>
+        </div>
+        <div class="cards" id="cards" aria-live="polite"></div>
+        <noscript><p class="muted">Для просмотра портфолио включите JavaScript.</p></noscript>
+        <p class="small muted legend"><span class="tag tag--demo">Демо</span> — демонстрационный проект студии. <span class="tag tag--own">Авторский</span> — собственный проект студии. <span class="tag tag--test">Тестовое задание</span> — работа для потенциального заказчика, опубликована с разрешения.</p>
+    </div>
+  </section>
+
+  <!-- 3. Кейсы -->
+  <section class="sec sec--alt" id="cases" aria-labelledby="cs-h">
+    <div class="wrap">
+      <p class="eyebrow">Как это было сделано</p>
+      <h2 id="cs-h">Кейсы</h2>
+      <div class="cases" id="cases-list"></div>
+    </div>
+  </section>
+
+  <!-- 4. Реклама -->
   <section class="sec" id="ads" aria-labelledby="ads-h">
     <div class="wrap split">
       <div>
@@ -101,7 +132,7 @@
     <p class="wrap small muted">Студия не оказывает услуги медиабаинга и настройки таргетинга и не обещает гарантированного роста продаж — мы отвечаем за качество самого видео.</p>
   </section>
 
-  <!-- 3. Монтаж -->
+  <!-- 5. Монтаж -->
   <section class="sec sec--alt" id="editing" aria-labelledby="ed-h">
     <div class="wrap">
       <p class="eyebrow">Направление 02 · AI Video Editing</p>
@@ -121,67 +152,8 @@
     </div>
   </section>
 
-  <!-- 4. Портфолио: общий раздел всех работ. Карточки выводит js/main.js: конференции — в #conf-cards, остальные — в #cards -->
-  <section id="portfolio" aria-labelledby="pf-h">
-    <div class="sec">
-      <div class="wrap">
-        <p class="eyebrow">Работы</p>
-        <h2 id="pf-h">Портфолио</h2>
-        <!-- 4а. Конференции -->
-        <div class="folio-conf" id="conference" role="region" aria-labelledby="cf-h">
-        <p class="eyebrow">Направление 03 · Conference Production</p>
-        <h3 class="folio-h" id="cf-h">Видео&shy;производство конференций</h3>
-        <p class="lead narrow">Постобработка конференций, конгрессов и деловых мероприятий: из записей камер, звука и презентаций собираем выступления, дискуссии, короткие клипы и фильм о событии в едином оформлении.</p>
-        <div class="cards cards--dense conf-works" id="conf-cards" hidden></div>
-        <p class="small muted conf-note" id="conf-note">Ролики раздела — демонстрации студии на открытых записях, не коммерческие заказы. Организаторы и участники мероприятий со студией не связаны. Источники и лицензии указаны в кейсах.</p>
-        <ul class="feat feat--4 conf-feat">
-          <li><h3>Конференции и конгрессы</h3><p>Монтаж выступлений: чистое начало и конец, титры с именами и должностями, ровный звук.</p></li>
-          <li><h3>Многокамерный монтаж</h3><p>Синхронизация камер и рекордера, смена планов по говорящему.</p></li>
-          <li><h3>Выступления с презентациями</h3><p>Слайд и докладчик в одном кадре, крупный слайд там, где он важнее.</p></li>
-          <li><h3>Панельные дискуссии</h3><p>Общие и крупные планы, реакции собеседников, подписи участников.</p></li>
-          <li><h3>Экспертные Reels и Shorts</h3><p>Сильные мысли спикеров в вертикальном формате с субтитрами по словам.</p></li>
-          <li><h3>Отчётные и имиджевые фильмы</h3><p>Короткий фильм о событии из вашей съёмки: атмосфера, цитаты, музыка.</p></li>
-          <li><h3>Субтитры и фирменный стиль</h3><p>Субтитры, заставки, плашки и цвета мероприятия во всех материалах.</p></li>
-          <li><h3>Пакетная постобработка</h3><p>Записи, клипы, субтитры, главы и расшифровки одним комплектом.</p></li>
-        </ul>
-        <a class="btn" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Обсудить мероприятие</a>
-        </div>
-      </div>
-    </div>
-    <!-- 4б. Остальные направления -->
-    <div class="sec sec--alt" id="works" role="region" aria-labelledby="wk-h">
-      <div class="wrap">
-        <div class="head-row">
-          <div>
-            <p class="eyebrow">Другие направления</p>
-            <h3 class="folio-h" id="wk-h">Реклама, монтаж и&nbsp;VFX</h3>
-          </div>
-          <div class="filters" role="group" aria-label="Фильтр по направлениям">
-            <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">Все</button>
-            <button type="button" class="filter" data-filter="advertising" aria-pressed="false">Реклама</button>
-            <button type="button" class="filter" data-filter="editing" aria-pressed="false">Монтаж</button>
-            <button type="button" class="filter" data-filter="vfx" aria-pressed="false">3D / VFX</button>
-            <button type="button" class="filter" data-filter="documentary" aria-pressed="false">Документальное видео</button>
-          </div>
-        </div>
-        <div class="cards" id="cards" aria-live="polite"></div>
-        <noscript><p class="muted">Для просмотра портфолио включите JavaScript.</p></noscript>
-        <p class="small muted legend"><span class="tag tag--demo">Демо</span> — демонстрационный проект студии. <span class="tag tag--own">Авторский</span> — собственный проект студии. <span class="tag tag--test">Тестовое задание</span> — работа для потенциального заказчика, опубликована с разрешения.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Кейсы -->
-  <section class="sec" id="cases" aria-labelledby="cs-h">
-    <div class="wrap">
-      <p class="eyebrow">Как это было сделано</p>
-      <h2 id="cs-h">Кейсы</h2>
-      <div class="cases" id="cases-list"></div>
-    </div>
-  </section>
-
   <!-- 6. Процесс -->
-  <section class="sec sec--alt" id="process" aria-labelledby="pr-h">
+  <section class="sec" id="process" aria-labelledby="pr-h">
     <div class="wrap">
       <p class="eyebrow">Процесс</p>
       <h2 id="pr-h">Как создаётся рекламный ролик</h2>
@@ -197,7 +169,7 @@
   </section>
 
   <!-- 7. Технологии -->
-  <section class="sec" id="tech" aria-labelledby="tc-h">
+  <section class="sec sec--alt" id="tech" aria-labelledby="tc-h">
     <div class="wrap">
       <p class="eyebrow">Собственные технологии</p>
       <h2 id="tc-h">Технологические возможности</h2>
@@ -228,7 +200,7 @@
   </section>
 
   <!-- 8. Основатель -->
-  <section class="sec sec--alt" id="about" aria-labelledby="ab-h">
+  <section class="sec" id="about" aria-labelledby="ab-h">
     <div class="wrap split">
       <div>
         <p class="eyebrow">О студии</p>
@@ -250,6 +222,29 @@
         <a class="btn btn--lg" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Обсудить сотрудничество</a>
         <a class="btn btn--ghost btn--lg" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Telegram: @EnemyPublic</a>
       </div>
+    </div>
+  </section>
+
+  <!-- 10. Конференции: в конце страницы, чтобы не заслонять основные работы -->
+  <section class="sec sec--alt" id="conference" aria-labelledby="cf-h">
+    <div class="wrap">
+        <p class="eyebrow">Направление 03 · Conference Production</p>
+        <h2 id="cf-h">Видео&shy;производство конференций</h2>
+        <p class="lead narrow">Постобработка конференций, конгрессов и деловых мероприятий: из записей камер, звука и презентаций собираем выступления, дискуссии, короткие клипы и фильм о событии в едином оформлении.</p>
+        <div class="cards cards--dense conf-works" id="conf-cards" hidden></div>
+        <p class="small muted conf-note" id="conf-note">Ролики раздела — демонстрации студии на открытых записях, не коммерческие заказы. Организаторы и участники мероприятий со студией не связаны. Источники и лицензии указаны в кейсах.</p>
+        <ul class="feat feat--4 conf-feat">
+          <li><h3>Конференции и конгрессы</h3><p>Монтаж выступлений: чистое начало и конец, титры с именами и должностями, ровный звук.</p></li>
+          <li><h3>Многокамерный монтаж</h3><p>Синхронизация камер и рекордера, смена планов по говорящему.</p></li>
+          <li><h3>Выступления с презентациями</h3><p>Слайд и докладчик в одном кадре, крупный слайд там, где он важнее.</p></li>
+          <li><h3>Панельные дискуссии</h3><p>Общие и крупные планы, реакции собеседников, подписи участников.</p></li>
+          <li><h3>Экспертные Reels и Shorts</h3><p>Сильные мысли спикеров в вертикальном формате с субтитрами по словам.</p></li>
+          <li><h3>Отчётные и имиджевые фильмы</h3><p>Короткий фильм о событии из вашей съёмки: атмосфера, цитаты, музыка.</p></li>
+          <li><h3>Субтитры и фирменный стиль</h3><p>Субтитры, заставки, плашки и цвета мероприятия во всех материалах.</p></li>
+          <li><h3>Пакетная постобработка</h3><p>Записи, клипы, субтитры, главы и расшифровки одним комплектом.</p></li>
+        </ul>
+        <a class="btn" href="https://t.me/EnemyPublic" target="_blank" rel="noopener noreferrer">Обсудить мероприятие</a>
+        <div class="cases conf-cases" id="conf-cases-list"></div>
     </div>
   </section>
 </main>
