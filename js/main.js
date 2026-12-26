@@ -194,15 +194,10 @@
     if (!r.ok) throw new Error(r.status); return r.json();
   }).then(function (data) {
     var cats = data.categories || {}, items = (data.items || []).filter(function (i) { return i && i.published !== false; });
-    var nodes = [], confBox = document.getElementById('conf-cards');
-    // работы и кейсы «Конференций» — в своём разделе внизу страницы, остальные — в портфолио
-    var conf = confBox ? items.filter(function (i) { return i.category === 'conference'; }) : [];
-    var general = items.filter(function (i) { return conf.indexOf(i) < 0; });
-    general.forEach(function (i) { var n = card(i, cats); box.appendChild(n); nodes.push(n); });
-    conf.forEach(function (i) { var n = card(i, cats); confBox.appendChild(n); nodes.push(n); });
-    if (conf.length) confBox.hidden = false;
-    var cl = document.getElementById('cases-list'), ccl = document.getElementById('conf-cases-list') || cl;
-    items.filter(function (i) { return i.case; }).forEach(function (i) { var n = caseBlock(i); (conf.indexOf(i) < 0 ? cl : ccl).appendChild(n); nodes.push(n); });
+    var nodes = [];
+    items.forEach(function (i) { var n = card(i, cats); box.appendChild(n); nodes.push(n); });
+    var cl = document.getElementById('cases-list');
+    items.filter(function (i) { return i.case; }).forEach(function (i) { var n = caseBlock(i); cl.appendChild(n); nodes.push(n); });
     if (!cl.children.length) document.getElementById('cases').hidden = true;
     var reel = document.getElementById('heroReel');
     var heroes = items.filter(function (i) { return i.hero && i.cover; }).slice(0, 3);
@@ -213,7 +208,7 @@
       ph.appendChild(im); reel.appendChild(ph);
     });
     filters.forEach(function (f) { // счётчики работ в фильтрах
-      var k = f.dataset.filter, n = k === 'all' ? general.length : general.filter(function (i) { return i.category === k; }).length;
+      var k = f.dataset.filter, n = k === 'all' ? items.length : items.filter(function (i) { return i.category === k; }).length;
       var c = f.querySelector('.filter__n') || f.appendChild(el('span', 'filter__n'));
       c.textContent = String(n); c.setAttribute('aria-label', n + ' работ');
     });
@@ -232,6 +227,9 @@
   });
 
   /* фильтр */
+  [].forEach.call(document.querySelectorAll('[data-show]'), function (a) { // ссылка из услуг: портфолио с нужным фильтром
+    a.addEventListener('click', function () { var f = document.querySelector('.filter[data-filter="' + a.dataset.show + '"]'); if (f) f.click(); });
+  });
   filters.forEach(function (f) {
     f.addEventListener('click', function () {
       var k = f.dataset.filter;

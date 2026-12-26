@@ -103,7 +103,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* портфолио */
 .head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:28px}
 .head-row h2{margin:0}
-.filters{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.filters{display:flex;flex-wrap:wrap;max-width:100%;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:4px}
 .filter{min-height:40px;padding:0 18px;border-radius:999px;border:0;background:none;color:var(--mut);font:inherit;font-weight:600;cursor:pointer}
 .filter.is-on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
 .cards{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
@@ -211,21 +211,11 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* раздел «Конференции» */
 @media (min-width:980px){.feat--4{grid-template-columns:repeat(4,1fr)}}
-.cards--dense{grid-auto-flow:row dense}
-.conf-works{margin-top:32px}
-.conf-works[hidden]{display:none}
-.conf-note{margin:24px 0}
 .nav a,.brand span{white-space:nowrap}
 @media (min-width:861px) and (max-width:980px){.nav{gap:15px}.nav a:not(.btn){font-size:.9rem}}
-@media (min-width:900px){ /* три горизонтальные работы в ряд, под ними два вертикальных клипа */
-  .conf-works{grid-template-columns:repeat(6,1fr)}
-  .conf-works .card:not(.card--wide){grid-column:span 3;flex-direction:row}
-  .conf-works .card:not(.card--wide) .card__media{flex:0 0 200px;align-self:flex-start}
-}
-.conf-works .card__dur{color:#fff}
-
 /* портфолио сразу после первого экрана: меньше отступ, чтобы работы были видны без долгой прокрутки */
 .sec--works{padding-top:48px}
 #portfolio{scroll-margin-top:64px}
 .conf-feat{margin-bottom:32px}
-.conf-cases{margin-top:56px}
+.conf-feat+.btn+.btn{margin-left:12px}
+@media (max-width:640px){.conf-feat+.btn+.btn{margin:12px 0 0}}
