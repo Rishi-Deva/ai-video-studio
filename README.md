@@ -131,3 +131,12 @@ GitHub Pages обновится через 1–2 минуты.
 - conference-film, conference-panel, conference-clip-panel: [«Matrix in Public Sector — Panel Discussion»](https://media.ccc.de/v/matrix-conference-2026-100965-matrix-in-public-sector-panel-discussion), The Matrix Conference 2026, media.ccc.de, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); ролики распространяются на тех же условиях. Крупные планы вырезаны из записи одной камеры; музыка фильма создана в студии.
 - conference-clip-talk: Jean Rintoul, [«Low Cost Non-Invasive Biomedical Imaging»](https://media.ccc.de/v/34c3-8948-low_cost_non-invasive_biomedical_imaging), 34C3, media.ccc.de, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - conference-multicam: [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/), ES2008a, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Источники материалов: «Управляемая ИИ-анимация и 3D-превизуализация» (ai-previs)
+Собственный демонстрационный проект студии, не заказ.
+- 3D-рендер: все кадры, кроме двух фрагментов. Видеонейросеть Wan 2.1 VACE 1.3B (Apache 2.0): 28–30 с и 31–32 с. Метка есть на каждом кадре ролика.
+- Автомобиль: Car Concept, Eric Chadwick / DGG, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Изменения: цвет, материалы, скрыты эмблемы. Указание автора обязательно, не удалять.
+- Персонажи: Microsoft Rocketbox (MIT). Панорамы: Poly Haven (CC0). Шрифт Inter (SIL OFL).
+- Музыка и звук — оригинальные, синтезированы кодом, без сэмплов.
+- Сцена внутри сосуда — художественная визуализация; не описывать как анатомически достоверную без проверки врача.
+- Прямая ссылка: https://rishi-deva.github.io/ai-video-studio/#case-ai-previs
